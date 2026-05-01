@@ -1,36 +1,36 @@
 import json
 
 class Message:
-    def function_probe_request(self, spoke_id, function):
+    def function_probe_request(self, spoke_id, function_name):
         message = dict()
-        message['message_type'] = 'function_probe_request' 
+        message['message_type'] = 'function_probe_request'
         message['spoke_id'] = spoke_id
-        message['requested_functionality'] = function # functionality name str
+        message['requested_function'] = function_name
         serialized_msg = json.dumps(message).encode('utf-8')
         return serialized_msg
     
-    def function_probe_response(self, spoke_id, function):
+    def function_probe_response(self, spoke_id, function_spec):
         message = dict()
         message['message_type'] = 'function_probe_response'
         message['spoke_id'] = spoke_id
-        message['functionality_offered'] = function # should be a json format
+        message['function_spec'] = function_spec
         serialized_msg = json.dumps(message).encode('utf-8')
         return serialized_msg
     
-    def app_request(self, spoke_id, function, functionality_request):
+    def tool_request(self, spoke_id, function_name, request_body):
         message = dict()
-        message['message_type'] = 'app_request' 
+        message['message_type'] = 'tool_request'
         message['spoke_id'] = spoke_id
-        message['functionality_request'] = function
-        message['request_body'] = functionality_request # format the request with json
+        message['function_request'] = function_name
+        message['request_body'] = request_body
         serialized_msg = json.dumps(message).encode('utf-8')
         return serialized_msg
     
-    def app_response(self, spoke_id, functionality_response):
+    def tool_response(self, spoke_id, tool_response):
         message = dict()
-        message['message_type'] = 'app_response'
+        message['message_type'] = 'tool_response'
         message['spoke_id'] = spoke_id
-        message['response'] = functionality_response
+        message['response'] = tool_response
         serialized_msg = json.dumps(message).encode('utf-8')
         return serialized_msg
     
@@ -42,18 +42,18 @@ class Message:
         serialized_msg = json.dumps(message).encode('utf-8')
         return serialized_msg
     
-    def no_functionality_response(self, spoke_id, functionality_request):
+    def no_function_response(self, spoke_id, function_name):
         message = dict()
-        message['message_type'] = 'no_functionality_response'
+        message['message_type'] = 'no_function_response'
         message['spoke_id'] = spoke_id
-        message['response'] = functionality_request + " not found"
+        message['response'] = function_name + " not found"
         serialized_msg = json.dumps(message).encode('utf-8')
         return serialized_msg
 
-    def functionality_denial_response(self, spoke_id, functionality_request):
+    def function_denial_response(self, spoke_id, function_name):
         message = dict()
-        message['message_type'] = 'functionality_denial_response'
+        message['message_type'] = 'function_denial_response'
         message['spoke_id'] = spoke_id
-        message['response'] = functionality_request + " refuses to respond"
+        message['response'] = function_name + " refuses to respond"
         serialized_msg = json.dumps(message).encode('utf-8')
         return serialized_msg

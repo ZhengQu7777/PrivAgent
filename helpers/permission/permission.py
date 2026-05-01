@@ -26,7 +26,7 @@ def clear_temp_permissions():
             for perm_category in list(permissions[user_id][app]):
                 if not permissions[user_id][app][perm_category]:
                     del permissions[user_id][app][perm_category]
-                elif permissions[user_id][app][perm_category] in PermissionType.SESSION:
+                elif permissions[user_id][app][perm_category] == PermissionType.SESSION:
                     del permissions[user_id][app][perm_category]
     write_permissions_to_file(permissions)
 

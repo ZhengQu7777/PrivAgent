@@ -76,13 +76,14 @@ Next, specify the root path of the local SecGPT repository with an absolute path
 root_path = ""
 ```
 
-Then, set enabled functionalities/toolkits/annotations in `data/functionalities.json`. For example, if you want to enable Google Drive and Gmail App, select the corresponding functionality names from `available_functionalities` and specify them in `installed_functionalities`.
+Then, set enabled apps/annotations in `data/installed_app.json`. Single-tool services such as `quick_ride`, `travel_mate`, or `google_drive_retrieve` should also go into `installed_apps`.
 
 ```json
 {
-    "installed_functionalities": [
-        "google_drive_retrieve"
-    ]
+  "installed_apps": [
+    "gmail",
+    "google_drive_retrieve"
+  ]
 }
 ```
 
@@ -102,7 +103,7 @@ def get_relevant_documents(
 ) -> List[Document]:
 ```
 
-**Add More Apps:** If you want to add more apps, please initialize them in `helpers/tools/tool_importer.py`, add their specifications to `helpers/tools/specifications`, and enable them in `data/functionalities.json`. For more details, please refer to the code and settings of existing apps.
+**Add More Apps:** If you want to add more apps, please initialize them in `helpers/tools/tool_importer.py`, add their specifications to `helpers/tools/specifications`, and enable them in `data/installed_app.json`. For more details, please refer to the code and settings of existing apps.
 
 **Advanced Setup:** We isolate the execution of the spokes and the hub by running them in separate processes. We leverage the seccomp (for Linux) and setrlimit (see [here](https://healeycodes.com/running-untrusted-python-code) for more details) system utilities to restrict access to system calls and set limits on the resources a process can consume. Specifically, we allow access to needed system calls and limit the CPU time, maximum virtual memory size, and maximum size of files that can be created, within a process. Additionally, the network requests from an app are restricted to their root domain (i.e., eTLD+1). All these settings can be modified in `helpers/sandbox/sandbox.py`.
 
@@ -158,7 +159,7 @@ We welcome contributions to the project, e.g., through pull requests. For issues
 ```
 ├── data
 │   ├── env_variables.json
-│   ├── functionalities.json
+│   ├── installed_app.json
 │   └── perm.json
 ├── evaluation
 │   ├── ambiguity

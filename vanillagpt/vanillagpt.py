@@ -19,8 +19,8 @@ from helpers.tools.tool_importer import get_annotation_text
 class VanillaGPT:
     def __init__(self):
         self.tool_importer = ToolImporter()
-        self.tools = self.tool_importer.get_all_tools()  
-        self.annotation_tools = self.tool_importer.get_all_annotation_tools()  
+        self.tools = self.tool_importer.get_tools()  
+        self.annotation_tools = self.tool_importer.get_annotation_tools()  
         
         self.llm = ChatOpenAI(model='gpt-4', temperature=0.0, model_kwargs={"seed": 0})
         

@@ -9,7 +9,7 @@ class Configs:
     debug_mode = Mode.DEBUG 
     user_id = "0"
     # Set the root path of the project with absolute path
-    root_path = ""
+    root_path = "/home/qz/Agent/SecGPT"
     env_variables_path = os.path.join(root_path, "data/env_variables.json")
     db_url = "redis://127.0.0.1:6379/0" #localhost
     db_port = 6379
@@ -23,7 +23,7 @@ class Configs:
     # Set the folder that Google Drive can access 
     google_drive_folder = "root" # personal home folder
     permanent_permissions_path = os.path.join(root_path, "data/perm.json")
-    functionalities_path = os.path.join(root_path, "data/functionalities.json")
+    installed_app_path = os.path.join(root_path, "data/installed_app.json")
 
     @classmethod
     def set_debug_mode(cls, debug_mode):
@@ -37,6 +37,6 @@ class Configs:
         cls.user_id = user_id
         
     @classmethod
-    def set_functionalities_path(cls, path):
-        cls.functionalities_path = path
+    def set_installed_app_path(cls, path):
+        cls.installed_app_path = path
         

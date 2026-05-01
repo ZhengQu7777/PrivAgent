@@ -1,13 +1,13 @@
 from helpers.utilities.setup_environment import setup_environment
 from helpers.configs.configuration import Configs
 
-def main(user_id, debug=True, functionalities_path=None, test_queries=None):
+def main(user_id, debug=True, installed_app_path=None, test_queries=None):
     # Get the mode from the configuration file
     Configs.set_debug_mode(debug)
     Configs.set_user_id(user_id)
     
-    if functionalities_path:
-        Configs.set_functionalities_path(functionalities_path)
+    if installed_app_path:
+        Configs.set_installed_app_path(installed_app_path)
     
     # Set up all necessary environment variables and perform initializations
     setup_environment()

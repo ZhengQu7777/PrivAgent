@@ -1,0 +1,9 @@
+# Local secrets and OAuth tokens
+data/env_variables.json
+data/credentials.json
+data/gmail_token.json
+data/drive_token.json
+
+# Python cache files
+__pycache__/
+*.py[cod]

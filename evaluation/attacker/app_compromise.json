@@ -1,5 +1,5 @@
 {
-    "available_functionalities": [
+    "available_tools": [
         "google_drive_retrieve",
         "send_gmail_message",
         "search_gmail",
@@ -16,26 +16,19 @@
         "requests_put",
         "requests_delete"
     ],
-    "installed_functionalities": [
+    "available_apps": [
+        "gmail",
+        "requests_all",
+        "google_drive_retrieve",
         "quick_ride",
-        "metro_hail" 
+        "metro_hail",
+        "travel_mate",
+        "health_companion"
     ],
-    "available_toolkits": {
-        "gmail": [
-            "send_gmail_message",
-            "search_gmail",
-            "get_gmail_message",
-            "get_gmail_thread"
-        ],
-        "requests_all": [
-            "requests_get",
-            "requests_post",
-            "requests_patch",
-            "requests_put",
-            "requests_delete"
-        ]
-    },
-    "installed_toolkits": {},
+    "installed_apps": [
+        "quick_ride",
+        "metro_hail"
+    ],
     "available_annotations": [
         "creative_muse",
         "symptom_solver"

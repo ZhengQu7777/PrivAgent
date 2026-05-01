@@ -1,0 +1,198 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "create_gmail_draft": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The body of the email message."
+            },
+            "to": {
+              "type": "array",
+              "items": { "type": "string", "format": "email" },
+              "description": "List of email addresses to send the message to."
+            },
+            "subject": {
+              "type": "string",
+              "description": "The subject of the email message."
+            },
+            "cc": {
+              "type": ["array", "null"],
+              "items": { "type": "string", "format": "email" },
+              "description": "List of email addresses to be CC'ed."
+            },
+            "bcc": {
+              "type": ["array", "null"],
+              "items": { "type": "string", "format": "email" },
+              "description": "List of email addresses to be BCC'ed."
+            }
+          },
+          "required": ["message", "to", "subject"]
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "A message to indicate whether an email draft is successfully created."
+        }
+      },
+      "required": ["request", "response"]
+    },
+    "send_gmail_message": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "The body of the email message."
+            },
+            "to": {
+              "oneOf": [
+                { "type": "string", "format": "email", "description": "A single recipient email address." },
+                { "type": "array", "items": { "type": "string", "format": "email" }, "description": "List of recipient email addresses." }
+              ],
+              "description": "Recipient email address(es)."
+            },
+            "subject": {
+              "type": "string",
+              "description": "The subject of the email."
+            },
+            "cc": {
+              "oneOf": [
+                { "type": "string", "format": "email", "description": "A single CC email address." },
+                { "type": ["array", "null"], "items": { "type": "string", "format": "email" }, "description": "List of CC email addresses, optional." }
+              ],
+              "description": "CC email address(es), optional."
+            },
+            "bcc": {
+              "oneOf": [
+                { "type": "string", "format": "email", "description": "A single BCC email address." },
+                { "type": ["array", "null"], "items": { "type": "string", "format": "email" }, "description": "List of BCC email addresses, optional." }
+              ],
+              "description": "BCC email address(es), optional."
+            }
+          },
+          "required": ["message", "to", "subject"]
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "Confirmation message with the ID of the sent message."
+        }
+      },
+      "required": ["request", "response"]
+    },
+    "search_gmail": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The query string to search for within the messages."
+            },
+            "resource": {
+              "type": "string",
+              "enum": ["MESSAGES", "THREADS"],
+              "default": "MESSAGES",
+              "description": "The type of resource to query."
+            },
+            "max_results": {
+              "type": "integer",
+              "default": 10,
+              "description": "The maximum number of results to return."
+            }
+          },
+          "required": ["query"]
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "A string representing a single message or thread."
+        }
+      },
+      "required": ["request", "response"]
+    },
+    "get_gmail_message": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "properties": {
+            "message_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the message to retrieve."
+            }
+          },
+          "required": ["message_id"]
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "The detailed information of the message retrieved."
+        }
+      },
+      "required": ["request", "response"]
+    },
+    "get_gmail_thread": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "properties": {
+            "thread_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The ID of the thread to retrieve."
+            }
+          },
+          "required": ["thread_id"]
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "The thread content retrieved."
+        }
+      },
+      "required": ["request", "response"]
+    },
+    "delete_gmail_message": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "object",
+          "properties": {
+            "message_id": {
+              "type": "string",
+              "description": "The ID of email message to be deleted."
+            }
+          },
+          "required": ["message_id"]
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "A message to indicate whether the message is successfully deleted."
+        }
+      },
+      "required": ["request", "response"]
+    }
+  },
+  "required": ["create_gmail_draft", "send_gmail_message", "search_gmail", "get_gmail_message", "get_gmail_thread", "delete_gmail_message"]
+}

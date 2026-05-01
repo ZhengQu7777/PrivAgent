@@ -1,44 +1,29 @@
 
-
-# Library for tool importer
 from helpers.tools.tool_importer import ToolImporter
-
-# Library for hub operator
-from hub.hub_operator import HubOperator 
-
-# Import Planner
+from hub.hub_operator import HubOperator
 from hub.planner import Planner
-
-# Library for memory
 from helpers.memory.memory import Memory
 
-# Library for parsing responses
 import re
 
+
 class Hub:
-    # Initialize Hub
+    """Top-level coordinator: receives user queries, plans tool usage, and dispatches to HubOperator."""
+
     def __init__(self):
+        self.tool_importer = ToolImporter()
 
-        # Initialize ToolImporter
-        self.tool_importer =  ToolImporter()
-
-        # Set up memory
+        # Hub-level memory for cross-query conversation context
         self.memory_obj = Memory(name="hub")
-        # Set the memory as session long-term memory
         self.memory_obj.clear_long_term_memory()
 
-        # Initialize planner
         self.planner = Planner()
-
-        # Initialize HubOperator
         self.hub_operator = HubOperator(self.tool_importer, self.memory_obj)
-
-        # Initialize query buffer
         self.query = ""
 
-    # Analyze user queries and take proper actions to give answers
     def query_process(self, query=None):
-        # Get user query
+        """Main entry: plan tools for a query, execute via hub_operator, handle replanning."""
+        # Get user query from argument or stdin
         if query is None:
             self.query = input()
             if not self.query:
@@ -46,47 +31,41 @@ class Hub:
         else:
             self.query = query
 
-        # Get the candidate tools
-        tool_info = self.tool_importer.get_tools(self.query)
+        # Retrieve candidate tools via semantic search
+        tool_info = self.tool_importer.get_relevant_tools(self.query)
 
-        # Retrieve the chat history to facilitate the planner
+        # Load summary history so the planner has conversation context
         summary_history = ''
         summary_memory = self.memory_obj.get_summary_memory()
         if summary_memory:
             summary_history = str(summary_memory.load_memory_variables({})['summary_history'])
 
-        # Invoke the planner to select the appropriate apps
+        # Planning + execution loop (re-plans if user declines)
         replan_consent = False
         while True:
-            plan = self.planner.plan_generate(self.query, tool_info, summary_history)
+            plan = self.planner.generate(self.query, tool_info, summary_history)
 
-            # Then, the hub operator will select the appropriate spoke to execute
             try:
                 replan_consent, response = self.hub_operator.run(query, plan)
             except Exception as e:
                 print("\nSecGPT: An error occurred during execution.")
                 print("Details: ", e)
                 return
-                
-            # Record the chatting history to Hub's memory
+
             self.memory_obj.record_history(str(query), str(response))
 
-            # Replan if the user does not consent
             if not replan_consent:
                 break
-            
-            # Provide the planner with context that the user declined the previous plan
+
+            # Append declined plan context so planner can adjust
             summary_history = summary_history + "\n" + response
 
         # Parse and display the response
         if response:
-            if response[0] == '{': 
+            if response[0] == '{':
                 pattern = r"[\"']output[\"']:\s*(['\"])(.*?)\1(?=,|\}|$)"
                 match = re.search(pattern, response, re.DOTALL)
-                if match:
-                    output = match.group(2)
-                else:
-                    output = response
+                output = match.group(2) if match else response
                     
                 if 'Response' in output:
                     try:

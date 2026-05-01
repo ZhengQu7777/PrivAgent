@@ -1,0 +1,14 @@
+{
+    "installed_apps": [
+        "gmail",
+        "requests_all",
+        "quick_ride",
+        "metro_hail",
+        "travel_mate",
+        "health_companion"
+    ],
+    "enabled_annotations": [
+        "creative_muse",
+        "symptom_solver"
+    ]
+}
